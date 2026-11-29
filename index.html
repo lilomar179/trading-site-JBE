@@ -302,7 +302,7 @@ footer .disc{margin-top:18px;max-width:880px;font-size:12px;line-height:1.6}
   <div class="wrap">
     <div class="proof">
       <div class="stat"><div class="n">$0.05</div><div class="d">difference between the bot's ledger and the exchange's trade records, 955 fills</div></div>
-      <div class="stat"><div class="n">58</div><div class="d">markets quoted 24/7 on one live stream, real money</div></div>
+      <div class="stat"><div class="n">+117%</div><div class="d">on a $92 start in 40 days, real money, 75 markets quoted on one live stream</div></div>
       <div class="stat"><div class="n">~85 ms</div><div class="d">exchange order acknowledgement, measured</div></div>
       <div class="stat"><div class="n">~10 s</div><div class="d">how far the public REST book lagged the live stream. Found before it cost money.</div></div>
     </div>
@@ -429,25 +429,28 @@ footer .disc{margin-top:18px;max-width:880px;font-size:12px;line-height:1.6}
       <div class="res">
         <div class="res-top"><span class="pill real">Real money</span><span class="when">since Oct 19, 2026</span></div>
         <h3>Bitcoin market maker</h3>
-        <div class="big-n">+$47.39</div>
-        <div class="sub">bot P&amp;L by Polymarket's own numbers, not the bot's</div>
+        <div class="big-n">+$107.37</div>
+        <div class="sub">bot P&amp;L after 40 days, on the $92 it started with</div>
         <ul class="kv">
-          <li><span>Ledger vs exchange</span><b class="ok">Δ $0.05</b></li>
-          <li><span>Fills</span><b>955</b></li>
-          <li><span>Markets quoted</span><b>58 / 58 matched</b></li>
+          <li><span>Return on starting bankroll</span><b class="ok">+117%</b></li>
+          <li><span>Days that ended up</span><b>26 of 40</b></li>
+          <li><span>Largest drop from a high</span><b>$9.54</b></li>
+          <li><span>Fills</span><b>1,081</b></li>
+          <li><span>Markets quoted</span><b>75, added automatically</b></li>
+          <li><span>Ledger vs exchange</span><b class="ok">Δ $0.05 at last full check (955 fills)</b></li>
           <li><span>Bankroll</span><b>small, under $250</b></li>
         </ul>
       </div>
       <div class="res">
-        <div class="res-top"><span class="pill paper">Paper · no real money</span><span class="when">75 NBA games</span></div>
+        <div class="res-top"><span class="pill paper">Paper · no real money</span><span class="when">149 NBA games</span></div>
         <h3>NBA one-sided maker</h3>
-        <div class="big-n">+$197.70</div>
+        <div class="big-n">+$8.14</div>
         <div class="sub">settled, simulated fills against the live order book</div>
         <ul class="kv">
-          <li><span>Fills / shares</span><b>2,783 / 34,232</b></li>
-          <li><span>Price move 2 min after fills</span><b>−0.86¢</b></li>
-          <li><span>Read</span><b class="warn">one close game cost $364; now capped at 600 shares a game</b></li>
-          <li><span>Status</span><b>paper; review after 30 capped games</b></li>
+          <li><span>After 68 games</span><b>+$203</b></li>
+          <li><span>After 149 games</span><b>+$8.14</b></li>
+          <li><span>Read</span><b class="warn">the early profit was luck; prices moved against the fills</b></li>
+          <li><span>Status</span><b>not going live; paper run kept for data</b></li>
         </ul>
       </div>
       <div class="res killed">
@@ -458,10 +461,11 @@ footer .disc{margin-top:18px;max-width:880px;font-size:12px;line-height:1.6}
           <li><b>Baseball model between plays</b><span>edge of ~0.2¢, smaller than the fee</span></li>
           <li><b>NBA score model</b><span>lost to the market after fills</span></li>
           <li><b>Two-sided NBA quoting</b><span>−$170 to −$200 on replay</span></li>
+          <li><b>NBA maker with real money, small test</b><span>−$16.53 in 3 games; its loss stop shut it off as designed</span></li>
         </ul>
       </div>
     </div>
-    <p class="fine">Last updated Nov 9, 2026. Research and engineering results from my own accounts, not trading advice or a forecast of future results. Weekly recaps on <a href="https://x.com/jonbushquant">X</a> and <a href="https://www.linkedin.com/in/jbush-engineer/">LinkedIn</a>.</p>
+    <p class="fine">Last updated Nov 27, 2026. Research and engineering results from my own accounts, not trading advice or a forecast of future results. Weekly recaps on <a href="https://x.com/jonbushquant">X</a> and <a href="https://www.linkedin.com/in/jbush-engineer/">LinkedIn</a>.</p>
   </div>
 </section>
 
@@ -486,7 +490,7 @@ footer .disc{margin-top:18px;max-width:880px;font-size:12px;line-height:1.6}
   <div class="wrap">
     <div class="eyebrow">Reference build · Polymarket Edge</div>
     <h2>A market maker on Polymarket US, running with real money</h2>
-    <p class="lead">My own system, built the same way a client build is. It quotes 58 Bitcoin price markets around the clock, prices them from options data, and is checked against the exchange fill by fill. Alongside it, a research stack tested sports strategies. Here's the log, including the parts that failed.</p>
+    <p class="lead">My own system, built the same way a client build is. It quotes 75 Bitcoin price markets around the clock, prices them from options data, and is checked against the exchange fill by fill. Alongside it, a research stack tested sports strategies. Here's the log, including the parts that failed.</p>
     <div class="case">
       <div class="panel">
         <h3>Findings log (excerpt)</h3>
@@ -497,6 +501,8 @@ footer .disc{margin-top:18px;max-width:880px;font-size:12px;line-height:1.6}
           <div class="e"><div class="t">Oct 29</div><div><b>Speed on scoring plays, real orders:</b> the market had already repriced before the public feed showed the run.<span class="badge kill">killed</span></div></div>
           <div class="e"><div class="t">Oct 30</div><div><b>Full fill-by-fill reconciliation:</b> ledger and exchange trade records agree to $0.00.<span class="badge keep">kept</span></div></div>
           <div class="e"><div class="t">Oct 31</div><div><b>Outage bug:</b> an error page during a Polymarket outage hid 9 positions from the exposure cap. Found, fixed, and now retried until complete.<span class="badge keep">fixed</span></div></div>
+          <div class="e"><div class="t">Nov 14</div><div><b>NBA maker, small real-money test:</b> down $16.53 after 3 games. Its loss stop pulled every order and shut it off, as designed.<span class="badge kill">killed</span></div></div>
+          <div class="e"><div class="t">Nov 18</div><div><b>Auto-roll:</b> the bot now finds new Bitcoin markets on its own and drops finished ones. 58 markets became 75 with no manual config.<span class="badge keep">kept</span></div></div>
         </div>
       </div>
       <div class="panel">
